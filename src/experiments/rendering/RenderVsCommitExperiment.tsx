@@ -139,7 +139,7 @@ export default function RenderVsCommitExperiment() {
       </ExperimentSection>
 
       {/* ── PHASE COMPARISON ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 gap-4">
         {/* Render phase */}
         <div className={`p-4 rounded-xl border transition-all duration-300 ${
           activePhase === 'render'
@@ -216,7 +216,7 @@ export default function RenderVsCommitExperiment() {
       </div>
 
       {/* ── LIFECYCLE + TIMELINE ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Lifecycle Position" icon="🔄">
           <LifecycleVisualizer activePhase={activePhase} />
         </ExperimentSection>
@@ -247,7 +247,7 @@ export default function RenderVsCommitExperiment() {
 
       {/* ── WHY ── */}
       <ExperimentSection title="Why This Matters" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock
             title="Render phase is pure"
             icon="🔄"

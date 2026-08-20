@@ -148,7 +148,7 @@ export default function ThirdPartyIntegrationExperiment() {
         ]} columns={4} />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Code" icon="💻">
           <CodeBlock code={CODE} title="third-party-integration.tsx" />
         </ExperimentSection>
@@ -160,7 +160,7 @@ export default function ThirdPartyIntegrationExperiment() {
       </div>
 
       <ExperimentSection title="Effect Lifecycle → Widget Lifecycle" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="The pattern" icon="🔧" items={[
             'useEffect setup → widget.initialize(container)',
             'useEffect cleanup → widget.destroy() — CRITICAL',

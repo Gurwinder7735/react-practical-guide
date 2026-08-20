@@ -232,7 +232,7 @@ export default function FlushSyncExperiment() {
       </ExperimentSection>
 
       {/* ── LIFECYCLE ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="React Lifecycle" icon="🔄">
           <LifecycleVisualizer activePhase={activePhase} />
         </ExperimentSection>
@@ -245,7 +245,7 @@ export default function FlushSyncExperiment() {
 
       {/* ── CODE ── */}
       <ExperimentSection title="Code" icon="💻" description="The actual code used in this experiment">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-4">
           <CodeBlock code={WITHOUT_CODE} title="without-flush-sync.tsx" highlightLines={[7, 8, 9]} />
           <CodeBlock code={WITH_CODE} title="with-flush-sync.tsx" highlightLines={[3, 4, 5, 6, 9]} />
         </div>
@@ -253,7 +253,7 @@ export default function FlushSyncExperiment() {
 
       {/* ── WHY / WHEN / NOT / MISTAKES ── */}
       <ExperimentSection title="Understanding flushSync" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock
             title="Why flushSync exists"
             icon="💡"

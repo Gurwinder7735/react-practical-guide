@@ -207,7 +207,7 @@ function StaleCaptureDemo() {
       {/* ── Code ── */}
       <ExperimentSection title="Code" icon="💻">
         <div className="space-y-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             <CodeBlock code={STALE_CODE} title="stale-closure.tsx" highlightLines={[5, 6]} />
             <CodeBlock code={REF_SOLUTION_CODE} title="ref-solution.tsx" highlightLines={[13]} />
           </div>
@@ -224,7 +224,7 @@ function StaleCaptureDemo() {
 
       {/* ── Info ── */}
       <ExperimentSection title="Understanding Stale Closures" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock
             title="Why closures go stale"
             icon="🔒"

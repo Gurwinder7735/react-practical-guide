@@ -101,7 +101,7 @@ export default function UseImperativeHandleExperiment() {
     <div className="space-y-6">
       <ExperimentSection title="Video Player (useImperativeHandle)" icon="🎬"
         description="The parent controls the child imperatively via a ref handle. The child's internal state stays private.">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-6">
           <div>
             <div className="text-xs font-mono text-[var(--color-text-muted)] mb-2">CHILD COMPONENT</div>
             <VideoPlayer ref={playerRef} />
@@ -126,7 +126,7 @@ export default function UseImperativeHandleExperiment() {
         <ControlPanel onReset={reset} className="mt-4" />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Code" icon="💻">
           <CodeBlock code={CODE} title="video-player.tsx" />
         </ExperimentSection>
@@ -138,7 +138,7 @@ export default function UseImperativeHandleExperiment() {
       </div>
 
       <ExperimentSection title="Understanding useImperativeHandle" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="What it does" icon="🔧" items={[
             'Customizes what a parent sees when it holds a ref to a child',
             'Exposes a controlled API surface instead of the raw DOM node',

@@ -141,7 +141,7 @@ export default function StartTransitionExperiment() {
         ]} columns={4} />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Code" icon="💻">
           <CodeBlock code={CODE} title="start-transition.tsx" />
         </ExperimentSection>
@@ -153,7 +153,7 @@ export default function StartTransitionExperiment() {
       </div>
 
       <ExperimentSection title="Understanding startTransition" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="What startTransition does" icon="🔀" items={[
             'Marks a state update as non-urgent (a "transition")',
             'React prioritizes urgent updates (user input) over transitions',

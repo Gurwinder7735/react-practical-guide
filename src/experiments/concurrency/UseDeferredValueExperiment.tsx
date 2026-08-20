@@ -87,7 +87,7 @@ export default function UseDeferredValueExperiment() {
       </ExperimentSection>
 
       <ExperimentSection title="Understanding useDeferredValue" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="useDeferredValue vs debounce" icon="⚡" items={[
             'Debounce: wait X milliseconds, then execute',
             'useDeferredValue: execute when React has idle time (no fixed delay)',

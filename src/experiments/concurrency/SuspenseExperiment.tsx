@@ -135,7 +135,7 @@ export default function SuspenseExperiment() {
           </div>
         </div>
 
-        <div key={key} className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div key={key} className="grid grid-cols-3 gap-4">
           {useSingleBoundary ? (
             <Suspense fallback={<><SkeletonCard /><SkeletonCard /><SkeletonCard /></>}>
               <ProfileCard resource={currentResources.profile} />
@@ -163,7 +163,7 @@ export default function SuspenseExperiment() {
       </ExperimentSection>
 
       <ExperimentSection title="Understanding Suspense" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="How Suspense works" icon="🔄" items={[
             'A Suspense-enabled data source "throws" a Promise when not ready',
             'React catches the promise at the nearest Suspense boundary',

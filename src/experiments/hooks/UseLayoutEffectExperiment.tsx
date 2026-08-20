@@ -238,7 +238,7 @@ export default function UseLayoutEffectExperiment() {
           <div className="text-xs font-mono text-[var(--color-text-muted)]">trigger: {trigger}</div>
         </ControlPanel>
 
-        <div className="mt-3 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="mt-3 grid grid-cols-2 gap-4">
           <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-surface)]">
             <div className="px-3 py-2 border-b border-[var(--color-border)] text-xs font-mono text-[var(--color-text-muted)]">
               EXECUTION ORDER (approximate, illustrative)
@@ -276,7 +276,7 @@ export default function UseLayoutEffectExperiment() {
       </ExperimentSection>
 
       {/* ── LIFECYCLE ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="React Lifecycle" icon="🔄">
           <LifecycleVisualizer activePhase={activePhase} />
         </ExperimentSection>
@@ -288,7 +288,7 @@ export default function UseLayoutEffectExperiment() {
 
       {/* ── WHY / WHEN / NOT ── */}
       <ExperimentSection title="Understanding useLayoutEffect" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock
             title="The critical difference"
             icon="🎯"

@@ -99,7 +99,7 @@ export default function DerivedStateExperiment() {
         />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Code Comparison" icon="💻">
           <div className="space-y-3">
             <CodeBlock code={BAD_CODE} title="derived-bad.tsx" />
@@ -114,7 +114,7 @@ export default function DerivedStateExperiment() {
       </div>
 
       <ExperimentSection title="Understanding Derived State" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="The rule of thumb" icon="📋" items={[
             'If you can calculate a value from other state/props, DON\'T put it in state',
             'Calculate it during render — always in sync, no extra renders',

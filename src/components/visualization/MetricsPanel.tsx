@@ -8,10 +8,10 @@ interface MetricsPanelProps {
 }
 
 export function MetricsPanel({ metrics, className, columns = 3 }: MetricsPanelProps) {
-  const colClass = { 2: 'grid-cols-2', 3: 'grid-cols-2 sm:grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4' }[columns];
+  const colClass = { 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4' }[columns];
 
   return (
-    <div className={cn(`grid gap-2 ${colClass}`, className)}>
+    <div className={cn(`grid gap-3 ${colClass}`, className)}>
       {metrics.map((metric, i) => (
         <MetricCard key={i} metric={metric} />
       ))}
@@ -22,7 +22,7 @@ export function MetricsPanel({ metrics, className, columns = 3 }: MetricsPanelPr
 function MetricCard({ metric }: { metric: MetricValue }) {
   return (
     <div className={cn(
-      'flex flex-col gap-1 p-3 rounded-lg border transition-all duration-200',
+      'flex flex-col gap-1.5 p-4 rounded-lg border transition-all duration-200',
       metric.highlight
         ? 'border-[var(--color-accent)]/40 bg-[var(--color-accent-dim)]'
         : 'border-[var(--color-border)] bg-[var(--color-bg-elevated)]',

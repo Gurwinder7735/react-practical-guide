@@ -16,7 +16,7 @@ export function ExperimentPage({ meta, onHome, children }: ExperimentPageProps) 
   return (
     <div className="flex flex-col min-h-full">
       {/* Breadcrumb header */}
-      <div className="px-6 py-4 border-b border-[var(--color-border)] bg-[var(--color-bg-surface)] shrink-0">
+      <div className="px-8 py-5 border-b border-[var(--color-border)] bg-[var(--color-bg-surface)] shrink-0">
         <Breadcrumb
           items={[
             { label: 'Home', onClick: onHome },
@@ -24,19 +24,19 @@ export function ExperimentPage({ meta, onHome, children }: ExperimentPageProps) 
             { label: meta.title },
           ]}
         />
-        <div className="mt-3 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div className="mt-4 flex items-end justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2.5 mb-2">
               <span className="text-xl">{CATEGORY_ICONS[meta.category]}</span>
-              <h1 className="text-2xl font-bold text-[var(--color-text-primary)] font-mono">
+              <h1 className="text-3xl font-bold text-[var(--color-text-primary)] font-mono tracking-tight">
                 {meta.title}
               </h1>
             </div>
-            <p className="text-[var(--color-text-secondary)] text-sm max-w-2xl">
+            <p className="text-[var(--color-text-secondary)] text-[15px] max-w-2xl leading-relaxed">
               {meta.shortDescription}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <DifficultyBadge difficulty={meta.difficulty} />
             <Badge variant="category">{CATEGORY_LABELS[meta.category]}</Badge>
             {meta.reactApis.slice(0, 3).map(api => (
@@ -47,10 +47,12 @@ export function ExperimentPage({ meta, onHome, children }: ExperimentPageProps) 
       </div>
 
       {/* Content */}
-      <div className="flex-1 p-6 space-y-6 max-w-7xl mx-auto w-full">
-        <Suspense fallback={<ExperimentSkeleton />}>
-          {children}
-        </Suspense>
+      <div className="flex-1 px-8 py-8 w-full max-w-[1280px]">
+        <div className="space-y-10">
+          <Suspense fallback={<ExperimentSkeleton />}>
+            {children}
+          </Suspense>
+        </div>
       </div>
     </div>
   );
@@ -75,12 +77,12 @@ export function ExperimentSection({
 }: ExperimentSectionProps) {
   return (
     <section className={cn('', className)}>
-      <div className="flex items-start gap-2 mb-3">
-        {icon && <span className="text-base mt-0.5">{icon}</span>}
+      <div className="flex items-start gap-2.5 mb-4">
+        {icon && <span className="text-lg mt-0.5">{icon}</span>}
         <div>
-          <h2 className="text-base font-semibold text-[var(--color-text-primary)]">{title}</h2>
+          <h2 className="text-lg font-semibold text-[var(--color-text-primary)]">{title}</h2>
           {description && (
-            <p className="text-sm text-[var(--color-text-muted)] mt-0.5">{description}</p>
+            <p className="text-sm text-[var(--color-text-muted)] mt-1 leading-relaxed">{description}</p>
           )}
         </div>
       </div>
@@ -106,13 +108,13 @@ export function BeforeAfterPanel({
   className,
 }: BeforeAfterPanelProps) {
   return (
-    <div className={cn('grid grid-cols-1 lg:grid-cols-2 gap-4', className)}>
+    <div className={cn('grid grid-cols-2 gap-4', className)}>
       <div className="flex flex-col">
         <div className="flex items-center gap-2 mb-2">
           <span className="w-2 h-2 rounded-full bg-red-400" />
           <span className="text-sm font-semibold text-red-400">{beforeLabel}</span>
         </div>
-        <div className="flex-1 rounded-xl border border-red-500/20 bg-red-500/5 p-4">
+        <div className="flex-1 rounded-xl border border-red-500/20 bg-red-500/5 p-5">
           {beforeContent}
         </div>
       </div>
@@ -121,7 +123,7 @@ export function BeforeAfterPanel({
           <span className="w-2 h-2 rounded-full bg-emerald-400" />
           <span className="text-sm font-semibold text-emerald-400">{afterLabel}</span>
         </div>
-        <div className="flex-1 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4">
+        <div className="flex-1 rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-5">
           {afterContent}
         </div>
       </div>
@@ -139,7 +141,7 @@ interface ControlPanelProps {
 export function ControlPanel({ children, onReset, className }: ControlPanelProps) {
   return (
     <div className={cn(
-      'flex flex-wrap items-center gap-3 p-4 rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)]',
+      'flex flex-wrap items-center gap-3 p-5 rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)]',
       className,
     )}>
       {children}
@@ -175,15 +177,15 @@ export function InfoBlock({ title, items, variant = 'default', icon }: InfoBlock
   };
 
   return (
-    <div className={cn('p-4 rounded-xl border', styles[variant])}>
-      <h3 className={cn('text-sm font-semibold mb-2 flex items-center gap-1.5', titleStyles[variant])}>
+    <div className={cn('p-5 rounded-xl border', styles[variant])}>
+      <h3 className={cn('text-sm font-semibold mb-3 flex items-center gap-1.5', titleStyles[variant])}>
         {icon && <span>{icon}</span>}
         {title}
       </h3>
-      <ul className="space-y-1.5">
+      <ul className="space-y-2">
         {items.map((item, i) => (
-          <li key={i} className="text-sm text-[var(--color-text-secondary)] flex items-start gap-2">
-            <span className="mt-1.5 w-1 h-1 rounded-full bg-current flex-shrink-0 opacity-50" />
+          <li key={i} className="text-sm text-[var(--color-text-secondary)] flex items-start gap-2 leading-relaxed">
+            <span className="mt-2 w-1 h-1 rounded-full bg-current flex-shrink-0 opacity-50" />
             {item}
           </li>
         ))}

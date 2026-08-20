@@ -79,7 +79,7 @@ export default function DomIntegrationExperiment() {
     <div className="space-y-6">
       <ExperimentSection title="DOM Operations via Refs" icon="🌐"
         description="React provides refs as escape hatches for imperative DOM operations. These are the recommended patterns.">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-6">
           {/* Focus / Selection */}
           <div className="space-y-3">
             <div className="text-sm font-semibold text-[var(--color-text-primary)]">Focus & Selection</div>
@@ -106,7 +106,7 @@ export default function DomIntegrationExperiment() {
           </div>
 
           {/* Measurement */}
-          <div className="space-y-3 lg:col-span-2">
+          <div className="space-y-3 col-span-2">
             <div className="text-sm font-semibold text-[var(--color-text-primary)]">DOM Measurement</div>
             <div ref={targetRef} className="p-4 rounded-xl border-2 border-dashed border-[var(--color-accent)]/40 bg-[var(--color-accent-dim)] text-center text-sm text-[var(--color-text-muted)]">
               This element is measured via getBoundingClientRect()
@@ -124,7 +124,7 @@ export default function DomIntegrationExperiment() {
         <ControlPanel onReset={reset} className="mt-4" />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Code" icon="💻">
           <CodeBlock code={CODE} title="dom-integration.tsx" />
         </ExperimentSection>
@@ -136,7 +136,7 @@ export default function DomIntegrationExperiment() {
       </div>
 
       <ExperimentSection title="Declarative vs Imperative" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="React's declarative model" icon="⚛️" items={[
             'React owns the DOM — you describe what it should look like',
             'You should not directly manipulate React-managed DOM nodes',

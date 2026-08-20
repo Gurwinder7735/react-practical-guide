@@ -29,15 +29,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const featured = FEATURED_IDS.map(id => experimentRegistry.find(e => e.meta.id === id)).filter(Boolean);
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-8 space-y-12">
+    <div className="max-w-[1280px] mx-auto px-8 py-10 space-y-14">
       {/* Hero */}
-      <div className="text-center space-y-4 py-6">
+      <div className="text-center space-y-5 py-8">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--color-accent-dim)] border border-[var(--color-accent)]/25 text-sm text-[var(--color-accent)] font-mono">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] animate-pulse" />
           React 19 · {experimentRegistry.length} Experiments · Interactive
         </div>
 
-        <h1 className="text-4xl sm:text-5xl font-bold text-[var(--color-text-primary)] leading-tight tracking-tight">
+        <h1 className="text-5xl font-bold text-[var(--color-text-primary)] leading-tight tracking-tight">
           React Under
           <br />
           <span className="text-[var(--color-accent)]">The Hood</span>
@@ -49,10 +49,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <strong className="text-[var(--color-text-primary)]">Understand why they exist.</strong>
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <div className="flex items-center justify-center gap-4 pt-2">
           <button
             onClick={() => onNavigate('flush-sync')}
-            className="px-5 py-2.5 rounded-xl bg-[var(--color-accent)] text-white font-semibold text-sm hover:bg-[var(--color-accent-hover)] transition-colors shadow-lg"
+            className="px-6 py-2.5 rounded-xl bg-[var(--color-accent)] text-white font-semibold text-sm hover:bg-[var(--color-accent-hover)] transition-colors shadow-lg cursor-pointer"
           >
             Start Experimenting →
           </button>
@@ -64,7 +64,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </div>
 
       {/* What this teaches */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-5 gap-3">
         {[
           { icon: '🔍', label: 'Why does this API exist?' },
           { icon: '⚡', label: 'What happens without it?' },
@@ -72,7 +72,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           { icon: '📊', label: 'Live metrics' },
           { icon: '🎛️', label: 'Interactive controls' },
         ].map(item => (
-          <div key={item.label} className="flex flex-col items-center gap-2 p-3 rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] text-center">
+          <div key={item.label} className="flex flex-col items-center gap-2.5 p-4 rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] text-center">
             <span className="text-2xl">{item.icon}</span>
             <span className="text-xs text-[var(--color-text-secondary)] leading-tight">{item.label}</span>
           </div>
@@ -81,8 +81,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* Categories */}
       <div>
-        <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-4">Browse by Category</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <h2 className="text-xl font-bold text-[var(--color-text-primary)] mb-5">Browse by Category</h2>
+        <div className="grid grid-cols-3 gap-4">
           {CATEGORIES.map(cat => {
             const experiments = getExperimentsByCategory(cat);
             const firstExp = experiments[0];
@@ -91,7 +91,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 key={cat}
                 hover
                 onClick={() => firstExp && onNavigate(firstExp.meta.id)}
-                className="p-4 group"
+                className="p-5 group"
               >
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-2.5">
@@ -133,11 +133,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* Featured experiments */}
       <div>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-5">
           <h2 className="text-xl font-bold text-[var(--color-text-primary)]">Featured Experiments</h2>
           <Badge variant="api">Start here</Badge>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-4">
           {featured.map(entry => {
             if (!entry) return null;
             const { meta } = entry;
@@ -146,7 +146,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 key={meta.id}
                 hover
                 onClick={() => onNavigate(meta.id)}
-                className="p-4 group"
+                className="p-5 group"
               >
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2">
@@ -175,8 +175,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </div>
 
       {/* Bottom CTA / all experiments */}
-      <div className="text-center py-6 border-t border-[var(--color-border)]">
-        <p className="text-sm text-[var(--color-text-muted)] mb-4">
+      <div className="text-center py-8 border-t border-[var(--color-border)]">
+        <p className="text-sm text-[var(--color-text-muted)] mb-5">
           {experimentRegistry.length} experiments covering React internals, performance, concurrency, and more.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-2">
@@ -184,7 +184,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <button
               key={e.meta.id}
               onClick={() => onNavigate(e.meta.id)}
-              className="text-xs px-2 py-1 rounded-lg bg-white/5 border border-white/8 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-white/10 hover:border-white/15 transition-all font-mono"
+              className="text-xs px-2 py-1 rounded-lg bg-white/5 border border-white/8 text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] hover:bg-white/10 hover:border-white/15 transition-all font-mono cursor-pointer"
             >
               {e.meta.title}
             </button>

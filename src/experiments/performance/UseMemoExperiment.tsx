@@ -85,7 +85,7 @@ export default function UseMemoExperiment() {
           <div className="text-xs font-mono text-[var(--color-text-muted)]">unrelated: {unrelated} | renders: {renderCount.current}</div>
         </ControlPanel>
 
-        <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="mt-4 grid grid-cols-2 gap-4">
           <div className="p-4 rounded-xl border border-red-500/20 bg-red-500/5 space-y-2">
             <div className="text-sm font-semibold text-red-400">Without useMemo</div>
             <div className="text-xs text-[var(--color-text-muted)]">Runs on EVERY render</div>
@@ -110,7 +110,7 @@ export default function UseMemoExperiment() {
         ]} columns={4} />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Code" icon="💻">
           <CodeBlock code={CODE} title="use-memo.tsx" />
         </ExperimentSection>
@@ -122,7 +122,7 @@ export default function UseMemoExperiment() {
       </div>
 
       <ExperimentSection title="Understanding useMemo" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="When useMemo helps" icon="✅" variant="success" items={[
             'Filtering/sorting thousands of records on every render',
             'Heavy mathematical computations with stable inputs',

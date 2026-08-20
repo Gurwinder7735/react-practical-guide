@@ -62,7 +62,7 @@ export default function StrictModeExperiment() {
         ]} columns={4} />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Event Timeline" icon="⏱">
           <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-surface)]">
             <EventTimeline entries={entries} onClear={clear} />
@@ -74,7 +74,7 @@ export default function StrictModeExperiment() {
       </div>
 
       <ExperimentSection title="Understanding StrictMode" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="What StrictMode does" icon="🔍" items={[
             'Double-invokes render functions to detect side effects',
             'Double-invokes effects (mount → cleanup → mount) to detect cleanup issues',

@@ -103,7 +103,7 @@ export default function BatchingExperiment() {
         ]} columns={3} />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Event Timeline" icon="⏱">
           <div className="rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-surface)]">
             <EventTimeline entries={entries} onClear={clear} />
@@ -115,7 +115,7 @@ export default function BatchingExperiment() {
       </div>
 
       <ExperimentSection title="Understanding Batching" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="Why React batches" icon="⚡" items={[
             'Multiple state updates in one event would trigger multiple renders without batching',
             'Batching groups them into one render and one DOM update',

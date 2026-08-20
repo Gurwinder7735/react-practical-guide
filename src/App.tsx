@@ -13,52 +13,47 @@ export default function App() {
   useTheme(); // Apply theme class to html element
 
   const [currentExperimentId, setCurrentExperimentId] = useState<string | undefined>(undefined);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [_recentIds, setRecentIds] = useLocalStorage<string[]>('ruth-recent', []);
 
   const navigateTo = useCallback((id: string) => {
     setCurrentExperimentId(id);
-    setSidebarOpen(false);
     setCommandPaletteOpen(false);
     // Update recent
     setRecentIds(prev => {
       const filtered = prev.filter(r => r !== id);
       return [id, ...filtered].slice(0, 10);
     });
-    window.scrollTo(0, 0);
+    // Scroll main content to top
+    document.getElementById('main-content')?.scrollTo(0, 0);
   }, [setRecentIds]);
 
   const goHome = useCallback(() => {
     setCurrentExperimentId(undefined);
-    setSidebarOpen(false);
-    window.scrollTo(0, 0);
+    document.getElementById('main-content')?.scrollTo(0, 0);
   }, []);
 
   const currentEntry = currentExperimentId ? getExperimentById(currentExperimentId) : undefined;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)]">
+    <div className="flex flex-col h-screen bg-[var(--color-bg-base)] text-[var(--color-text-primary)] overflow-hidden">
       {/* Header */}
       <Header
         onCommandPalette={() => setCommandPaletteOpen(true)}
-        onMenuToggle={() => setSidebarOpen(open => !open)}
         currentTitle={currentEntry?.meta.title}
       />
 
-      {/* Body */}
-      <div className="flex flex-1 overflow-hidden" style={{ height: 'calc(100vh - 48px)' }}>
-        {/* Sidebar */}
+      {/* Body: Sidebar + Main */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* Sidebar — always visible on desktop */}
         <Sidebar
           currentExperimentId={currentExperimentId}
           onNavigate={navigateTo}
           onHome={goHome}
-          isOpen={sidebarOpen}
-          onClose={() => setSidebarOpen(false)}
         />
 
-        {/* Main content */}
-        <main className="flex-1 overflow-y-auto lg:ml-0">
+        {/* Main content — scrollable */}
+        <main id="main-content" className="flex-1 overflow-y-auto">
           {currentEntry ? (
             <ExperimentPage meta={currentEntry.meta} onHome={goHome}>
               <Suspense fallback={<ExperimentLoadingFallback />}>

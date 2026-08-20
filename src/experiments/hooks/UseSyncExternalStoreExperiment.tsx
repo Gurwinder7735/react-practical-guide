@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore, useCallback } from 'react';
+import { useRef, useSyncExternalStore, useCallback } from 'react';
 import { ExperimentSection, InfoBlock } from '../../components/experiment/ExperimentPage';
 import { Button } from '../../components/ui/Button';
 import { MetricsPanel } from '../../components/visualization/MetricsPanel';
@@ -32,9 +32,9 @@ const store = createStore({ count: 0, theme: 'dark', message: 'Hello from store!
 
 // ── Subscriber components ─────────────────────────────────────────────────────
 
-function CountDisplay({ onRender }: { onRender: () => void }) {
+function CountDisplay({ renderCountRef }: { renderCountRef: React.MutableRefObject<number> }) {
   const count = useSyncExternalStore(store.subscribe, () => store.getState().count);
-  onRender();
+  renderCountRef.current += 1;
   return (
     <div className="p-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-center">
       <div className="text-xs text-[var(--color-text-muted)]">CountDisplay</div>
@@ -44,9 +44,9 @@ function CountDisplay({ onRender }: { onRender: () => void }) {
   );
 }
 
-function MessageDisplay({ onRender }: { onRender: () => void }) {
+function MessageDisplay({ renderCountRef }: { renderCountRef: React.MutableRefObject<number> }) {
   const message = useSyncExternalStore(store.subscribe, () => store.getState().message);
-  onRender();
+  renderCountRef.current += 1;
   return (
     <div className="p-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-elevated)] text-center">
       <div className="text-xs text-[var(--color-text-muted)]">MessageDisplay</div>
@@ -74,7 +74,10 @@ function Counter() {
 
 export default function UseSyncExternalStoreExperiment() {
   const { entries, addEntry, clear } = useEventLog();
-  const [renderCounts, setRenderCounts] = useState({ count: 0, message: 0 });
+  const countRenderRef = useRef(0);
+  const messageRenderRef = useRef(0);
+  // Force re-read of ref values by subscribing to the store
+  const storeState = useSyncExternalStore(store.subscribe, () => store.getState());
 
   const incrementCount = useCallback(() => {
     store.setState(s => ({ count: s.count + 1 }));
@@ -88,20 +91,11 @@ export default function UseSyncExternalStoreExperiment() {
 
   const resetStore = useCallback(() => {
     store.setState({ count: 0, message: 'Hello from store!' });
-    setRenderCounts({ count: 0, message: 0 });
+    countRenderRef.current = 0;
+    messageRenderRef.current = 0;
     clear();
     addEntry('Store reset', 'info');
   }, [addEntry, clear]);
-
-  const trackCountRender = useCallback(() => {
-    setRenderCounts(r => ({ ...r, count: r.count + 1 }));
-    addEntry('CountDisplay re-rendered', 'render');
-  }, [addEntry]);
-
-  const trackMessageRender = useCallback(() => {
-    setRenderCounts(r => ({ ...r, message: r.message + 1 }));
-    addEntry('MessageDisplay re-rendered', 'render');
-  }, [addEntry]);
 
   return (
     <div className="space-y-6">
@@ -121,9 +115,9 @@ export default function UseSyncExternalStoreExperiment() {
           <Button onClick={resetStore} variant="ghost">Reset Store</Button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <CountDisplay onRender={trackCountRender} />
-          <MessageDisplay onRender={trackMessageRender} />
+        <div className="grid grid-cols-2 gap-4">
+          <CountDisplay renderCountRef={countRenderRef} />
+          <MessageDisplay renderCountRef={messageRenderRef} />
         </div>
 
         <div className="mt-3 p-3 rounded-xl border border-amber-500/20 bg-amber-500/5 text-xs text-amber-400 font-mono">
@@ -134,14 +128,14 @@ export default function UseSyncExternalStoreExperiment() {
 
       <ExperimentSection title="Metrics" icon="📊">
         <MetricsPanel metrics={[
-          { label: 'Store Count', value: 0, highlight: true },
-          { label: 'CountDisplay renders', value: renderCounts.count },
-          { label: 'MessageDisplay renders', value: renderCounts.message },
+          { label: 'Store Count', value: storeState.count, highlight: true },
+          { label: 'CountDisplay renders', value: countRenderRef.current },
+          { label: 'MessageDisplay renders', value: messageRenderRef.current },
           { label: 'Subscribers', value: 2 },
         ]} columns={4} />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Code" icon="💻">
           <CodeBlock code={CODE} title="use-sync-external-store.tsx" />
         </ExperimentSection>
@@ -153,7 +147,7 @@ export default function UseSyncExternalStoreExperiment() {
       </div>
 
       <ExperimentSection title="Understanding useSyncExternalStore" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="What is tearing?" icon="💥" items={[
             'In concurrent mode, React can render components at different priorities',
             'If components read from a mutable store during render, they may see different values',
@@ -183,3 +177,5 @@ export default function UseSyncExternalStoreExperiment() {
     </div>
   );
 }
+
+import type React from 'react';

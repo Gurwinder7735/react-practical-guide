@@ -79,7 +79,7 @@ export default function MemoExperiment() {
           <div className="text-xs font-mono text-[var(--color-text-muted)]">parent renders: {parentRenderCount.current}</div>
         </ControlPanel>
 
-        <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="mt-4 grid grid-cols-2 gap-4">
           <div className="space-y-2">
             <div className="text-sm font-semibold text-red-400">Without memo</div>
             <ExpensiveChild data={unstableData} label="No memo (re-renders always)" />
@@ -101,7 +101,7 @@ export default function MemoExperiment() {
         ]} />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Code" icon="💻">
           <div className="space-y-3">
             <CodeBlock code={CODE_WITHOUT} title="without-memo.tsx" />
@@ -116,7 +116,7 @@ export default function MemoExperiment() {
       </div>
 
       <ExperimentSection title="Understanding React.memo" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="How React.memo works" icon="🧠" items={[
             'React.memo wraps a component and caches its last render output',
             'Before re-rendering, React shallowly compares all props',

@@ -153,7 +153,7 @@ export default function UseRefExperiment() {
         icon="🧪"
         description="Observe what triggers renders vs what does not."
       >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-4">
           {/* State panel */}
           <div className="p-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-surface)] space-y-3">
             <div className="flex items-center gap-2">
@@ -255,7 +255,7 @@ export default function UseRefExperiment() {
       </ExperimentSection>
 
       {/* ── METRICS + TIMELINE ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Metrics" icon="📊">
           <MetricsPanel
             metrics={[
@@ -277,7 +277,7 @@ export default function UseRefExperiment() {
       <ExperimentSection title="Code Examples" icon="💻">
         <div className="space-y-4">
           <CodeBlock code={REF_VS_STATE_CODE} title="ref-vs-state.tsx" />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             <CodeBlock code={DOM_REF_CODE} title="dom-ref.tsx" />
             <CodeBlock code={PREVIOUS_VALUE_CODE} title="previous-value.tsx" />
           </div>
@@ -286,7 +286,7 @@ export default function UseRefExperiment() {
 
       {/* ── WHY / WHEN / NOT ── */}
       <ExperimentSection title="Understanding useRef" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock
             title="What makes useRef special"
             icon="📦"

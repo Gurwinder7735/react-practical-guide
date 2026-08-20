@@ -56,6 +56,11 @@
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
   --shadow-glow: 0 0 20px rgba(124, 109, 250, 0.15);
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --header-height: 56px;
+  --content-max-width: 900px;
 }
 
 /* ============================================================
@@ -128,6 +133,13 @@ body {
   background: rgba(255, 255, 255, 0.2);
 }
 
+.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+}
+.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
 /* ============================================================
    UTILITY CLASSES
    ============================================================ */
@@ -161,3 +173,16 @@ body {
 .token-jsx-attr { color: #ffcb6b; }
 .token-type     { color: #ffcb6b; }
 .token-plain    { color: #d4d4d4; }
+
+/* ============================================================
+   FOCUS VISIBLE — Accessibility
+   ============================================================ */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible) {
+  outline: none;
+}

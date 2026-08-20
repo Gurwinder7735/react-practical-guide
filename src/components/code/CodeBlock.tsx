@@ -98,9 +98,9 @@ export function CodeBlock({
   const highlightSet = new Set(highlightLines);
 
   return (
-    <div className={cn('rounded-xl border border-[var(--color-border)] bg-[#0d0d14] overflow-hidden', className)}>
+    <div className={cn('rounded-xl border border-[var(--color-border)] bg-[#0d0d14] overflow-hidden shadow-sm', className)}>
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--color-border)] bg-[var(--color-bg-surface)]">
+      <div className="flex items-center justify-between px-5 py-3 border-b border-[var(--color-border)] bg-[var(--color-bg-surface)]">
         <div className="flex items-center gap-3">
           <div className="flex gap-1.5">
             <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
@@ -119,7 +119,7 @@ export function CodeBlock({
 
       {/* Code */}
       <div className="overflow-auto" style={{ maxHeight }}>
-        <pre className="p-4 text-sm leading-6 font-mono min-w-max">
+        <pre className="p-5 text-[13px] leading-6 font-mono min-w-max">
           {lines.map((line, i) => (
             <div
               key={i}

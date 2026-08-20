@@ -197,7 +197,7 @@ export default function ReconciliationKeysExperiment() {
         description="Both lists have identical data. The only difference is the key prop."
       >
         <ControlPanel onReset={reset} />
-        <div className="mt-3 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="mt-3 grid grid-cols-2 gap-4">
           <ItemList
             items={items}
             useIndexKey={true}
@@ -266,7 +266,7 @@ export default function ReconciliationKeysExperiment() {
 
       {/* ── CODE ── */}
       <ExperimentSection title="Code" icon="💻">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-4">
           <CodeBlock code={KEY_INDEX_CODE} title="key-index.tsx" highlightLines={[2]} />
           <CodeBlock code={KEY_STABLE_CODE} title="key-stable.tsx" highlightLines={[2]} />
         </div>
@@ -281,7 +281,7 @@ export default function ReconciliationKeysExperiment() {
 
       {/* ── WHY / WHEN / NOT ── */}
       <ExperimentSection title="Understanding Keys & Reconciliation" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock
             title="How React uses keys"
             icon="🔑"

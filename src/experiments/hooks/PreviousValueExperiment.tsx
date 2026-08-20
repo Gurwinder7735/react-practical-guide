@@ -91,7 +91,7 @@ export default function PreviousValueExperiment() {
         ]} columns={4} />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Code" icon="💻">
           <CodeBlock code={CODE} title="use-previous.tsx" />
         </ExperimentSection>
@@ -103,7 +103,7 @@ export default function PreviousValueExperiment() {
       </div>
 
       <ExperimentSection title="Understanding Previous Value with useRef" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="Why not useState for previous?" icon="❌" variant="danger" items={[
             'Using state would trigger an extra render cycle',
             'useEffect to sync previous state creates a 2-render delay',

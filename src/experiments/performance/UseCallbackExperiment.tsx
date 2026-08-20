@@ -78,7 +78,7 @@ export default function UseCallbackExperiment() {
           <div className="text-xs font-mono text-[var(--color-text-muted)]">parent renders: {parentRenderCount.current} | clicks: {clickCount}</div>
         </ControlPanel>
 
-        <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="mt-4 grid grid-cols-2 gap-4">
           <ChildWithInline onClick={() => { setClickCount(c => c + 1); addEntry('inline fn invoked', 'event'); }} label="Inline fn (re-renders with parent)" />
           <ChildWithCallback onClick={stableCallback} label="useCallback (skips re-render)" />
         </div>
@@ -97,7 +97,7 @@ export default function UseCallbackExperiment() {
         ]} />
       </ExperimentSection>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <ExperimentSection title="Code" icon="💻">
           <CodeBlock code={CODE} title="use-callback.tsx" />
         </ExperimentSection>
@@ -109,7 +109,7 @@ export default function UseCallbackExperiment() {
       </div>
 
       <ExperimentSection title="Understanding useCallback" icon="🧠">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3">
           <InfoBlock title="Why function identity matters" icon="🔍" items={[
             'Functions are objects in JavaScript — two () => {} are NOT equal by reference',
             'React.memo uses shallow equality — new function reference = re-render',

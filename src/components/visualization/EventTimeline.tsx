@@ -30,7 +30,7 @@ interface EventTimelineProps {
   maxHeight?: string;
 }
 
-export function EventTimeline({ entries, onClear, className, maxHeight = '280px' }: EventTimelineProps) {
+export function EventTimeline({ entries, onClear, className, maxHeight = '320px' }: EventTimelineProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to bottom on new entries
@@ -43,7 +43,7 @@ export function EventTimeline({ entries, onClear, className, maxHeight = '280px'
 
   return (
     <div className={cn('flex flex-col', className)}>
-      <div className="flex items-center justify-between px-3 py-2 border-b border-[var(--color-border)]">
+      <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--color-border)]">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-xs font-mono text-[var(--color-text-secondary)]">EVENT TIMELINE</span>
@@ -69,7 +69,7 @@ export function EventTimeline({ entries, onClear, className, maxHeight = '280px'
               <div
                 key={entry.id}
                 className={cn(
-                  'flex items-start gap-2.5 px-3 py-1.5 hover:bg-white/3 transition-colors',
+                  'flex items-start gap-2.5 px-4 py-2 hover:bg-white/3 transition-colors',
                   i === entries.length - 1 && 'animate-[fadeIn_0.2s_ease-in]',
                 )}
               >

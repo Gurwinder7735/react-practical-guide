@@ -1,0 +1,29 @@
+import{a as e,i as t,l as n,n as r,r as i,s as a}from"./index-UU38Q2fV.js";import{t as o}from"./CodeBlock-CIyJaGvm.js";import{n as s,t as c}from"./EventTimeline-BAPB9LuR.js";import{t as l}from"./MetricsPanel-QAXwoQKC.js";var u=n(),d=a(),f=`// Pattern for third-party imperative widget integration
+const containerRef = useRef<HTMLDivElement>(null);
+const widgetRef = useRef<FakeWidget | null>(null);
+
+useEffect(() => {
+  if (!containerRef.current) return;
+
+  // Initialize widget on mount
+  widgetRef.current = new FakeWidget(containerRef.current, {
+    color: config.color,
+    speed: config.speed,
+  });
+
+  // Cleanup on unmount — CRITICAL!
+  return () => {
+    widgetRef.current?.destroy();
+    widgetRef.current = null;
+  };
+}, []); // Only on mount
+
+// Update widget when config changes
+useEffect(() => {
+  widgetRef.current?.update(config);
+}, [config]);`,p=class{container;interval=null;color;speed;frame=0;constructor(e,t){this.container=e,this.color=t.color,this.speed=t.speed,this.render(),this.startAnimation()}render(){this.container.innerHTML=`
+      <div style="display:flex;align-items:center;gap:8px;padding:12px;font-family:monospace;font-size:12px;color:#888">
+        <div style="width:12px;height:12px;border-radius:50%;background:${this.color};animation:pulse 1s infinite"></div>
+        FakeWidget running | color: ${this.color} | speed: ${this.speed}x | frame: ${this.frame}
+      </div>
+    `}startAnimation(){this.interval=setInterval(()=>{this.frame++,this.render()},1e3/this.speed)}update(e){this.color=e.color,this.speed=e.speed,this.interval&&clearInterval(this.interval),this.startAnimation()}destroy(){this.interval&&clearInterval(this.interval),this.container.innerHTML=`<div style="padding:12px;color:#555;font-family:monospace;font-size:12px">Widget destroyed ✓</div>`}};function m(){let{entries:n,addEntry:a,clear:m}=s(),h=(0,u.useRef)(null),g=(0,u.useRef)(null),[_,v]=(0,u.useState)(!1),[y,b]=(0,u.useState)({color:`#7c6dfa`,speed:2}),[x,S]=(0,u.useState)(0),[C,w]=(0,u.useState)(0),[T,E]=(0,u.useState)(0);(0,u.useEffect)(()=>{if(!(!_||!h.current))return a(`useEffect: initializing FakeWidget`,`effect`),g.current=new p(h.current,y),S(e=>e+1),()=>{a(`useEffect cleanup: destroying FakeWidget`,`warning`),g.current?.destroy(),g.current=null,w(e=>e+1)}},[_]),(0,u.useEffect)(()=>{g.current&&(a(`useEffect: updating widget config`,`effect`),g.current.update(y),E(e=>e+1))},[y]);let D=(0,u.useCallback)(()=>{v(!1),S(0),w(0),E(0),b({color:`#7c6dfa`,speed:2}),m()},[m]);return(0,d.jsxs)(`div`,{className:`space-y-6`,children:[(0,d.jsxs)(i,{title:`Imperative Widget Integration`,icon:`🔧`,description:`A simulated third-party widget (FakeWidget) with its own initialization, update, and destroy lifecycle — integrated via useEffect.`,children:[(0,d.jsxs)(r,{onReset:D,children:[(0,d.jsx)(e,{onClick:()=>v(e=>!e),variant:_?`danger`:`success`,children:_?`Unmount Widget`:`Mount Widget`}),(0,d.jsx)(e,{onClick:()=>b(e=>({...e,color:[`#7c6dfa`,`#f87171`,`#34d399`,`#fbbf24`][Math.floor(Math.random()*4)]})),disabled:!_,variant:`secondary`,size:`sm`,children:`Change Color`}),(0,d.jsxs)(e,{onClick:()=>b(e=>({...e,speed:e.speed===4?1:e.speed+1})),disabled:!_,variant:`secondary`,size:`sm`,children:[`Speed: `,y.speed,`x`]})]}),(0,d.jsx)(`div`,{className:`mt-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] min-h-16`,children:_?(0,d.jsx)(`div`,{ref:h}):(0,d.jsx)(`div`,{className:`p-4 text-sm text-[var(--color-text-muted)] text-center font-mono`,children:`Widget not mounted — click "Mount Widget"`})})]}),(0,d.jsx)(i,{title:`Metrics`,icon:`📊`,children:(0,d.jsx)(l,{metrics:[{label:`Widget Initializations`,value:x,highlight:x>0},{label:`Widget Destroys`,value:C},{label:`Config Updates`,value:T},{label:`Status`,value:_?`Running`:`Unmounted`}],columns:4})}),(0,d.jsxs)(`div`,{className:`grid grid-cols-1 lg:grid-cols-2 gap-4`,children:[(0,d.jsx)(i,{title:`Code`,icon:`💻`,children:(0,d.jsx)(o,{code:f,title:`third-party-integration.tsx`})}),(0,d.jsx)(i,{title:`Event Timeline`,icon:`⏱`,children:(0,d.jsx)(`div`,{className:`rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-bg-surface)]`,children:(0,d.jsx)(c,{entries:n,onClear:m})})})]}),(0,d.jsx)(i,{title:`Effect Lifecycle → Widget Lifecycle`,icon:`🧠`,children:(0,d.jsxs)(`div`,{className:`grid grid-cols-1 sm:grid-cols-2 gap-3`,children:[(0,d.jsx)(t,{title:`The pattern`,icon:`🔧`,items:[`useEffect setup → widget.initialize(container)`,`useEffect cleanup → widget.destroy() — CRITICAL`,`Separate effect for config updates → widget.update(config)`,`Empty deps [] = only on mount/unmount`]}),(0,d.jsx)(t,{title:`Why cleanup is critical`,icon:`⚠️`,variant:`warning`,items:[`Without cleanup: widget keeps running after unmount`,`Memory leak: interval/timer never cleared`,`StrictMode: mounts → unmounts → remounts — cleanup reveals bugs`,`React's philosophy: every effect should have a corresponding cleanup`]}),(0,d.jsx)(t,{title:`Why useEffect for this`,icon:`✅`,variant:`success`,items:[`useEffect is React's API for syncing with external systems`,`External systems include: DOM libraries, WebSockets, timers, subscriptions`,`The setup + cleanup pattern mirrors subscribe/unsubscribe`,`React guarantees cleanup runs before every re-run and on unmount`]}),(0,d.jsx)(t,{title:`Common mistakes`,icon:`❌`,variant:`danger`,items:[`Initializing widget in the component body — runs on every render`,`Not returning a cleanup function — widget leaks`,`Re-initializing instead of updating when config changes`,`Initializing in render instead of effect`]})]})})]})}export{m as default};

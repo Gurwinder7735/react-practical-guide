@@ -1,0 +1,1 @@
+import{l as e}from"./index-UU38Q2fV.js";var t=e();function n(){let e=(0,t.useRef)(0);return e.current+=1,e}export{n as t};

@@ -1,6 +1,7 @@
 import { useState, useCallback, Suspense } from 'react';
 import { Header } from './components/layout/Header';
 import { Sidebar } from './components/layout/Sidebar';
+import { MobileNotice } from './components/layout/MobileNotice';
 import { CommandPalette } from './components/navigation/CommandPalette';
 import { HomePage } from './pages/HomePage';
 import { ExperimentPage } from './components/experiment/ExperimentPage';
@@ -72,6 +73,9 @@ export default function App() {
         onClose={() => setCommandPaletteOpen(false)}
         onNavigate={navigateTo}
       />
+
+      {/* Mobile Not Supported Notice */}
+      <MobileNotice />
     </div>
   );
 }
